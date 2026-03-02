@@ -1,0 +1,986 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palmera General Trading — Premium Construction Materials, Bahrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="logo-mark"><span>RGT</span></div>
+    <div class="logo-name"><em>P</em>almera <em>G</em>eneral <em>T</em>rading</div>
+  </a>
+
+  <ul class="nav-menu">
+    <li><a href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      Home
+    </a></li>
+    <li><a href="#materials" id="materialsNavBtn" style="cursor:pointer;" onclick="openMatOverlay(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Materials
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px;margin-left:2px;"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    </li>
+    <li><a href="#services">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 114.93 19.07 10 10 0 0119.07 4.93z"/></svg>
+      Services
+    </a></li>
+    <li><a href="#catalog" id="catalogNavBtn" onclick="openCatalogModal(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Catalog
+    </a></li>
+    <li><a href="#about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      About
+    </a></li>
+    <li><a href="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Contact
+    </a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <a href="#" class="btn-quote" onclick="openQuoteModal(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.66V20a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>
+      Request Quote
+    </a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/></svg>Home</a>
+  <a href="#materials" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Materials</a>
+  <a href="#services" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 114.93 19.07"/></svg>Services</a>
+  <a href="#catalog" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Catalog</a>
+  <a href="#about" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>About</a>
+  <a href="#contact" onclick="closeMobile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8"/></svg>Contact</a>
+  <a href="#quote" onclick="closeMobile()" class="m-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M20 14.66V20a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>Request Quote</a>
+</div>
+
+<!-- ═══ MATERIALS OVERLAY ═══ -->
+<div class="mat-overlay-backdrop" id="matOverlayBackdrop" onclick="closeMatOverlay(event)">
+  <div class="mat-overlay">
+    <div class="mat-overlay-header">
+      <h3>Materials</h3>
+      <button class="mat-overlay-close" onclick="closeMatOverlayBtn()">✕</button>
+    </div>
+    <div class="mat-grid">
+      <a href="#steel" class="mat-grid-item" onclick="goToMat('steel')">
+        <div class="mg-icon">🔩</div>
+        <h4>Steel</h4>
+        <p>Rebars, sheets, sections</p>
+      </a>
+      <a href="#wood" class="mat-grid-item" onclick="goToMat('wood')">
+        <div class="mg-icon">🌲</div>
+        <h4>Wood</h4>
+        <p>Timber & plywood</p>
+      </a>
+      <a href="#blocks" class="mat-grid-item" onclick="goToMat('blocks')">
+        <div class="mg-icon">🧱</div>
+        <h4>Blocks</h4>
+        <p>Concrete blocks & bricks</p>
+      </a>
+      <a href="#concrete" class="mat-grid-item" onclick="goToMat('readymix')">
+        <div class="mg-icon">🏗️</div>
+        <h4>Concrete</h4>
+        <p>Ready-mix & aggregates</p>
+      </a>
+      <a href="#mortars" class="mat-grid-item" onclick="goToMat('mortars')">
+        <div class="mg-icon">🧴</div>
+        <h4>Mortars</h4>
+        <p>Mixes & admixtures</p>
+      </a>
+      <a href="#hardware" class="mat-grid-item" onclick="goToMat('hardware')">
+        <div class="mg-icon">⚙️</div>
+        <h4>Other</h4>
+        <p>Tools, paints, fixings</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CATALOG MODAL ═══ -->
+<div class="modal-backdrop" id="catalogModalBd">
+  <div class="catalog-modal-box">
+    <button class="modal-close-btn" onclick="closeCatalogModal()">✕</button>
+    <h2>Plywood Catalog</h2>
+    <div class="catalog-img-wrap">
+      <img src="https://images.unsplash.com/photo-1615799998603-7c6270a45196?w=600&q=80" alt="Plywood Catalog" id="catalogModalImg">
+    </div>
+    <div class="catalog-modal-actions">
+      <a href="#" target="_blank" class="catalog-btn-view" id="catalogViewBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        View Full Size
+      </a>
+      <a href="#" download class="catalog-btn-dl" id="catalogDlBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUOTE MODAL ═══ -->
+<div class="modal-backdrop" id="quoteModalBd">
+  <div class="quote-modal-box">
+    <button class="modal-close-btn" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);" onclick="closeQuoteModal()">✕</button>
+    <h2>Request a Quote</h2>
+    <p class="qm-sub">Fill in the details below and our team will get back to you shortly.</p>
+    <form onsubmit="handleQuoteModal(event)">
+      <div class="qm-row">
+        <div class="qm-group"><label>Full Name</label><input type="text" placeholder="Full Name" required></div>
+        <div class="qm-group"><label>Email Address</label><input type="email" placeholder="Email Address" required></div>
+      </div>
+      <div class="qm-row">
+        <div class="qm-group"><label>Phone Number</label><input type="tel" placeholder="Phone Number"></div>
+        <div class="qm-group"><label>Select Material</label>
+          <select required>
+            <option value="">Select Material</option>
+            <option value="Steel">Steel</option>
+            <option value="Wood">Wood</option>
+            <option value="Blocks">Blocks</option>
+            <option value="Concrete">Concrete</option>
+            <option value="Mortars">Mortars</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="qm-group"><label>Additional Details</label><textarea placeholder="Additional Details" rows="3"></textarea></div>
+      <button type="submit" class="qm-submit">Send Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div id="hero">
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide-0">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">Bahrain's Trusted Partner · 15+ Years</div>
+        <h1 class="slide-title">Palmera <span class="gold">General</span><br>Trading</h1>
+        <p class="slide-sub">Your trusted partner for high-quality construction materials and dependable supply services.</p>
+        <a href="#materials" class="slide-cta">
+          Explore Materials
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="slide" id="slide-1">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1565636291267-9afb9d0f680a?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">Premium Reinforced Steel Bars</div>
+        <h1 class="slide-title">Premium <span class="gold">Reinforced</span><br>Steel Bars</h1>
+        <p class="slide-sub">High-strength rebars and steel mesh engineered for reliable structural performance.</p>
+        <a href="#wood" class="slide-cta">
+          View Wood Products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="slide" id="slide-2">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1591955506264-3f5a6834570a?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">Quality Austrian White Wood</div>
+        <h1 class="slide-title">Quality <span class="gold">Austrian</span><br>White Wood</h1>
+        <p class="slide-sub">Durable, premium-grade timber ideal for formwork, framing, and professional carpentry.</p>
+        <a href="#steel" class="slide-cta">
+          View Steel Products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Slide 4 -->
+    <div class="slide" id="slide-3">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80')"></div>
+      <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(10,20,35,0.9) 0%,rgba(10,20,35,0.6) 50%,rgba(10,20,35,0.3) 100%)"></div>
+      <div class="slide-content">
+        <div class="slide-badge">High-Grade Marine Plywood</div>
+        <h1 class="slide-title">High-Grade <span class="gold">Marine</span><br>Plywood</h1>
+        <p class="slide-sub">Water-resistant plywood designed for tough environments with long-lasting durability.</p>
+        <a href="#readymix" class="slide-cta">
+          View Concrete Range
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Slide 5 -->
+    <div class="slide" id="slide-4">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">Essential Hardware & Safety Supplies</div>
+        <h1 class="slide-title">Essential <span class="gold">Hardware</span><br>& Safety Supplies</h1>
+        <p class="slide-sub">Reliable tools, protective gear, and site essentials ensuring safety and efficiency.</p>
+        <a href="#hardware" class="slide-cta">
+          View Hardware
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="slider-prev" id="sliderPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="slider-next" id="sliderNext" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="slider-dots" id="sliderDots">
+      <div class="dot active" data-idx="0"></div>
+      <div class="dot" data-idx="1"></div>
+      <div class="dot" data-idx="2"></div>
+      <div class="dot" data-idx="3"></div>
+      <div class="dot" data-idx="4"></div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Years of Excellence</div></div>
+      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Products Available</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Countries Served</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">ISO Compliant</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="tag">About Us</div>
+      <h2 class="section-title">About <span class="r">P</span>almera <span class="r">G</span>eneral <span class="r">T</span>rading</h2>
+      <p class="section-desc">Your premier partner for premium construction materials in the Kingdom of Bahrain and the wider GCC region.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 8h1m4 0h1M9 12h1m4 0h1M9 16h1m4 0h1"/><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+        </div>
+        <h3>About Us</h3>
+        <p><strong>Palmera General Trading</strong> has been supplying premium construction materials in Bahrain for over 15 years, delivering steel, wood, concrete, and other building essentials for both residential and commercial projects.</p>
+        <p style="margin-top:10px;">Our expertise ensures that every project meets international standards, providing durability, reliability, and aesthetic quality.</p>
+      </div>
+      <div class="about-card reveal reveal-delay-1">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To empower builders and contractors in Bahrain with high-quality materials, expert guidance, and timely delivery.</p>
+      </div>
+      <div class="about-card reveal reveal-delay-2">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Our Vision</h3>
+        <p>To be the most trusted partner in construction materials, recognized for quality, innovation, and sustainability.</p>
+      </div>
+    </div>
+    <div class="about-row2" style="margin-top:24px;">
+      <div class="about-card2 reveal">
+        <h3>Our Values</h3>
+        <p>Integrity, customer focus, quality, and sustainability guide every decision at Palmera General Trading.</p>
+      </div>
+      <div class="about-card2 reveal reveal-delay-1">
+        <h3>Certifications & Quality</h3>
+        <p>All materials comply with international standards. Safety, compliance, and durability are guaranteed.</p>
+      </div>
+      <div class="about-card2 reveal reveal-delay-2">
+        <h3>Why Choose Us?</h3>
+        <p>Reliable supply, competitive pricing, expert advice, and exceptional service make Palmera General Trading the preferred choice in Bahrain.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <a href="#" onclick="openQuoteModal(event)" class="btn-primary-lg" style="display:inline-flex;background:var(--red);color:white;padding:15px 36px;border-radius:12px;font-size:15px;font-weight:600;gap:10px;box-shadow:0 4px 20px rgba(204,30,28,0.28);transition:all .25s;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M20 14.66V20a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>
+        Request a Quote
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MATERIALS ═══ -->
+<section class="section" id="materials">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="tag">Our Products</div>
+      <h2 class="section-title">Construction <span class="r">Materials</span></h2>
+      <p class="section-desc">Comprehensive range of certified construction materials for every project need.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-cat="steel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 6H5a2 2 0 00-2 2v3a2 2 0 002 2h13l4-3.5L18 6z"/><path d="M12 13v8M5 13v8"/></svg>
+        Steel
+      </button>
+      <button class="cat-tab" data-cat="wood">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M17 8C8 10 5.9 16.17 3.82 21"/><path d="M9 7.61C9.5 4.5 11.25 2 14 2c2 0 3.75.75 5 2-1.5 3-3.5 5-5 6-1-.77-2-1.53-3.5-2.45"/></svg>
+        Wood & Plywood
+      </button>
+      <button class="cat-tab" data-cat="blocks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="2" y="14" width="20" height="8" rx="2"/><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/></svg>
+        Blocks
+      </button>
+      <button class="cat-tab" data-cat="readymix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M17 12h-5l-3-9M8 21l1-9M16 21l-1-9M3 12h18"/></svg>
+        ReadyMix
+      </button>
+      <button class="cat-tab" data-cat="mortars">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M9 9v11a2 2 0 002 2h2a2 2 0 002-2V9M12 2a3 3 0 013 3v1a3 3 0 01-3 3 3 3 0 01-3-3V5a3 3 0 013-3z"/></svg>
+        Mortars
+      </button>
+      <button class="cat-tab" data-cat="hardware">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        Hardware & Tools
+      </button>
+    </div>
+
+    <!-- STEEL -->
+    <div class="cat-panel active" id="panel-steel">
+      <div class="cat-header" id="steel">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6H5a2 2 0 00-2 2v3a2 2 0 002 2h13l4-3.5L18 6z"/><path d="M12 13v8M5 13v8"/></svg></div>
+        <div><h2>Reinforced Steel</h2><p>Steel bars, meshes &amp; commercial steel</p></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card featured">
+          <div class="product-thumb" style="background:#1a1a1a;">
+            <img src="https://images.unsplash.com/photo-1590649917804-d7c50fb7f78f?w=500&q=80" alt="Reinforced Steel Bars" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body">
+            <h3>Reinforced Steel Bars (Rebar)</h3>
+            <p class="desc">High-strength rebars for foundations, slabs and columns.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Available In:</strong> Qatar, Bahrain, Saudi Arabia</div>
+              <div class="spec">High tensile strength for structural works</div>
+              <div class="spec">Excellent bonding with concrete</div>
+              <div class="spec">Corrosion-resistant coating available</div>
+              <div class="spec">Suitable for commercial &amp; residential construction</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=500&q=80" alt="BRC Mesh Steel" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body">
+            <h3>BRC Mesh Steel</h3>
+            <p class="desc">Welded reinforcement mesh for slabs and flooring.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Sizes:</strong> 4mm, 6mm, 10mm</div>
+              <div class="spec">High-strength welded steel mesh</div>
+              <div class="spec">Fast &amp; easy slab reinforcement installation</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=80" alt="Steel Tubes" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body">
+            <h3>Steel Tubes</h3>
+            <p class="desc">Industrial-grade steel tubes for fabrication.</p>
+            <div class="product-specs">
+              <div class="spec">Durable &amp; corrosion-resistant</div>
+              <div class="spec">Used for frames, gates, pipe works</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=500&q=80" alt="Steel Sheets" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body">
+            <h3>Steel Sheets</h3>
+            <p class="desc">High-quality steel sheets for fabrication.</p>
+            <div class="product-specs">
+              <div class="spec">Premium finish with high strength</div>
+              <div class="spec">Used in industrial fabrication &amp; covering</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Steel Pipes" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body">
+            <h3>Pipes (Steel / GI / MS)</h3>
+            <p class="desc">Pipes for plumbing, structure &amp; fabrication.</p>
+            <div class="product-specs">
+              <div class="spec">Strong load bearing</div>
+              <div class="spec">Used in scaffolding, construction &amp; utilities</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb" style="background:#b0b8c0;">
+            <img src="https://images.unsplash.com/photo-1635070040664-7806c69c02b2?w=500&q=80" alt="Aluminium Sheet" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body">
+            <h3>Aluminium Sheet</h3>
+            <p class="desc">Lightweight, corrosion-proof aluminium sheets.</p>
+            <div class="product-specs">
+              <div class="spec">Lightweight material</div>
+              <div class="spec">Ideal for cladding &amp; industrial use</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb" style="background:#8898a8;">
+            <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?w=500&q=80" alt="Stainless Steel Sheet" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body">
+            <h3>Stainless Steel (SS) Sheet</h3>
+            <p class="desc">Rust-free premium stainless steel sheets.</p>
+            <div class="product-specs">
+              <div class="spec">Polished, anti-rust finish</div>
+              <div class="spec">Used in kitchens, industries &amp; exterior use</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=500&q=80" alt="Checker Plate" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body">
+            <h3>Mild Steel (MS) Checker Plate</h3>
+            <p class="desc">Versatile MS sheet with checker pattern for slip resistance.</p>
+            <div class="product-specs">
+              <div class="spec">Strong &amp; slip-resistant surface</div>
+              <div class="spec">Used in industrial floors &amp; machinery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOOD -->
+    <div class="cat-panel" id="panel-wood">
+      <div class="cat-header" id="wood">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8C8 10 5.9 16.17 3.82 21"/><path d="M9 7.61C9.5 4.5 11.25 2 14 2c2 0 3.75.75 5 2-1.5 3-3.5 5-5 6-1-.77-2-1.53-3.5-2.45"/><path d="M3 21a9 9 0 009-9"/></svg></div>
+        <div><h2>Woods &amp; Plywood</h2><p>Timber, white wood, meranti &amp; plywood</p></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card featured" style="border-left-color:var(--gold)">
+          <div class="product-thumb" style="background:#6B4914;">
+            <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=500&q=80" alt="Austrian White Wood" style="width:100%;height:100%;object-fit:cover;opacity:0.9;">
+          </div>
+          <div class="product-body">
+            <h3>Austrian White Wood</h3>
+            <p class="desc">High-quality whitewood for construction &amp; carpentry.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Sizes:</strong> 2×3, 3×3, 4×4, 2×10</div>
+              <div class="spec">Smooth finish and good durability</div>
+              <div class="spec">Ideal for formwork &amp; framing</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb" style="background:#4a2010;">
+            <img src="https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?w=500&q=80" alt="Meranti Timber" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body">
+            <h3>Meranti Timber</h3>
+            <p class="desc">Strong hardwood for furniture &amp; frames.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Dimensions:</strong> 2×10 (Length 10–20 ft)</div>
+              <div class="spec">Premium hardwood</div>
+              <div class="spec">Smooth grain &amp; long-lasting</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb" style="background:#a09070;">
+            <img src="https://images.unsplash.com/photo-1615799998603-7c6270a45196?w=500&q=80" alt="MDF Plywood" style="width:100%;height:100%;object-fit:cover;opacity:0.9;">
+          </div>
+          <div class="product-body">
+            <h3>Ordinary MDF Plywood</h3>
+            <p class="desc">Standard MDF boards for furniture and interior works.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Thickness:</strong> 6mm, 8mm, 12mm, 18mm</div>
+              <div class="spec">Smooth surface for painting</div>
+              <div class="spec">Best for cabinets &amp; partitions</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb" style="background:#7A5A00;">
+            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80" alt="Marine Plywood" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body">
+            <h3>Marine Plywood</h3>
+            <p class="desc">High-grade waterproof plywood.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Types:</strong> 18mm, 12mm, Hardwood, Combi-Core, Finger Joint</div>
+              <div class="spec">Water-resistant &amp; strong</div>
+              <div class="spec">Suitable for exterior and wet-area work</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCKS -->
+    <div class="cat-panel" id="panel-blocks">
+      <div class="cat-header" id="blocks">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="14" width="20" height="8" rx="2"/><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/></svg></div>
+        <div><h2>Blocks</h2><p>Hollow blocks &amp; insulation blocks</p></div>
+      </div>
+      <div class="products-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=80" alt="Hollow Blocks" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body">
+            <h3>Hollow Blocks</h3>
+            <p class="desc">Lightweight construction blocks for walls and partitions.</p>
+            <div class="product-specs">
+              <div class="spec">Ideal for building walls and partitions</div>
+              <div class="spec">Easy and fast installation</div>
+              <div class="spec">Lightweight yet structurally sound</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Insulation Blocks" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
+          </div>
+          <div class="product-body">
+            <h3>Insulation Blocks</h3>
+            <p class="desc">High-thermal insulation blocks for energy-efficient construction.</p>
+            <div class="product-specs">
+              <div class="spec"><strong>Sizes:</strong> 4", 6", 8", 12"</div>
+              <div class="spec">Improves cooling efficiency</div>
+              <div class="spec">Lightweight &amp; durable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READYMIX -->
+    <div class="cat-panel" id="panel-readymix">
+      <div class="cat-header" id="readymix">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 12h-5l-3-9M3 12h18M8 21l1-9M16 21l-1-9"/></svg></div>
+        <div><h2>ReadyMix Concrete</h2><p>All concrete mixes available</p></div>
+      </div>
+      <div class="products-grid" style="grid-template-columns:1fr;">
+        <div class="product-card dark-card" style="display:grid;grid-template-columns:340px 1fr;gap:0;">
+          <div class="product-thumb" style="height:auto;min-height:240px;border-radius:18px 0 0 18px;">
+            <img src="https://images.unsplash.com/photo-1590599145008-e4ec48675a9e?w=600&q=80" alt="ReadyMix Concrete" style="width:100%;height:100%;object-fit:cover;border-radius:18px 0 0 18px;opacity:0.85;">
+          </div>
+          <div class="product-body" style="padding:32px 36px;">
+            <h3 style="font-size:22px;margin-bottom:12px;">ReadyMix Concrete</h3>
+            <p class="desc" style="font-size:14px;">Factory-controlled concrete delivered on-site. Consistent quality guaranteed for every pour. Available in all grades to meet your specific structural requirements.</p>
+            <div class="product-specs" style="display:grid;grid-template-columns:1fr 1fr;gap:5px 24px;margin-top:16px;">
+              <div class="spec">All grades available</div>
+              <div class="spec">Fast supply &amp; high consistency</div>
+              <div class="spec">Factory-controlled mix for precision</div>
+              <div class="spec">Delivered directly to your site</div>
+              <div class="spec">Meets BS &amp; ASTM standards</div>
+              <div class="spec">Pumping service available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORTARS -->
+    <div class="cat-panel" id="panel-mortars">
+      <div class="cat-header" id="mortars">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9v11a2 2 0 002 2h2a2 2 0 002-2V9M12 2a3 3 0 013 3v1a3 3 0 01-3 3 3 3 0 01-3-3V5a3 3 0 013-3z"/></svg></div>
+        <div><h2>Mortars &amp; Admixtures</h2><p>Mortar mixes, admixtures &amp; tools</p></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=500&q=80" alt="Mortar Mixes" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
+          </div>
+          <div class="product-body"><h3>Mortar Mixes</h3><p class="desc">Pre-mixed masonry and plastering mortars.</p><div class="product-specs"><div class="spec">Ready-to-use mix</div><div class="spec">Consistent bonding strength</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Admixtures" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body"><h3>Admixtures</h3><p class="desc">Performance-enhancing concrete chemicals.</p><div class="product-specs"><div class="spec">Improves strength &amp; durability</div><div class="spec">Controls setting time</div></div></div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Mortar Pan" style="width:100%;height:100%;object-fit:cover;opacity:0.7;">
+          </div>
+          <div class="product-body"><h3>Mortar Pan</h3><p class="desc">Heavy-duty pan for mixing mortar.</p><div class="product-specs"><div class="spec">Corrosion resistant</div><div class="spec">Large capacity</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=500&q=80" alt="Trowels" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body"><h3>Trowels</h3><p class="desc">Hand tools for smooth finishing.</p><div class="product-specs"><div class="spec">Ergonomic handle</div><div class="spec">Precision finishing</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HARDWARE -->
+    <div class="cat-panel" id="panel-hardware">
+      <div class="cat-header" id="hardware">
+        <div class="cat-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <div><h2>Hardware &amp; Tools</h2><p>Safety, tools, nails, cables &amp; accessories</p></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Plothene Sheet" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body"><h3>Plothene Sheet</h3><p class="desc">Heavy-duty protection sheet for construction.</p><div class="product-specs"><div class="spec"><strong>Microns:</strong> 250 mic, 1000 mic</div><div class="spec">Floor protection &amp; covering</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1615799998603-7c6270a45196?w=500&q=80" alt="Nails General" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body"><h3>Nails (General Use)</h3><p class="desc">Multi-purpose construction nails.</p><div class="product-specs"><div class="spec">Strong &amp; durable</div><div class="spec">Available in all sizes</div></div></div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=500&q=80" alt="Wood Nails" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
+          </div>
+          <div class="product-body"><h3>Wood Nails</h3><p class="desc">Special nails for carpentry works.</p><div class="product-specs"><div class="spec">Excellent grip on wood</div><div class="spec">Rust-resistant options available</div></div></div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1590649917804-d7c50fb7f78f?w=500&q=80" alt="Steel Nails" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+          </div>
+          <div class="product-body"><h3>Steel Nails</h3><p class="desc">Hard steel nails for heavy construction.</p><div class="product-specs"><div class="spec">High strength steel</div><div class="spec">Suitable for concrete and heavy fixing</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1603899122634-f086ca5f5ddd?w=500&q=80" alt="Safety Helmets PPE" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body"><h3>Safety Helmets &amp; PPE</h3><p class="desc">Personal protective equipment for site safety.</p><div class="product-specs"><div class="spec">Meets international safety standards</div><div class="spec">Full range of PPE available</div></div></div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Safety Boots" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+          </div>
+          <div class="product-body"><h3>Safety Boots</h3><p class="desc">Heavy-duty footwear for construction sites.</p><div class="product-specs"><div class="spec">Steel toe cap protection</div><div class="spec">Slip-resistant sole</div></div></div>
+        </div>
+        <div class="product-card dark-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=500&q=80" alt="Binding Wire" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
+          </div>
+          <div class="product-body"><h3>Binding Wire</h3><p class="desc">Steel wire for tying rebar and construction use.</p><div class="product-specs"><div class="spec">High tensile binding wire</div><div class="spec">Available in coils</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Hose Pipe" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-body"><h3>Hose Pipe</h3><p class="desc">Flexible hose pipes for water and industrial use.</p><div class="product-specs"><div class="spec">Various diameters available</div><div class="spec">UV &amp; pressure resistant</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="tag" style="background:rgba(201,150,58,0.12);color:var(--gold);">What We Do</div>
+      <h2 class="section-title">Our <span class="g">Services</span></h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.5)">Supplying premium construction materials in Bahrain for over 15 years. Reliable, high-quality materials and expert support for your projects.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6H5a2 2 0 00-2 2v3a2 2 0 002 2h13l4-3.5L18 6z"/><path d="M12 13v8M5 13v8"/></svg></div>
+        <h3>Steel Supply</h3>
+        <p>High-strength rebar, I-beams, sheets & plates for residential and commercial projects.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8C8 10 5.9 16.17 3.82 21"/><path d="M9 7.61C9.5 4.5 11.25 2 14 2c2 0 3.75.75 5 2-1.5 3-3.5 5-5 6-1-.77-2-1.53-3.5-2.45"/><path d="M3 21a9 9 0 009-9"/></svg></div>
+        <h3>Wood Products</h3>
+        <p>Timber, plywood, and wood pallets with customizable sizes for all construction needs.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 12h-5l-3-9M3 12h18M8 21l1-9M16 21l-1-9"/></svg></div>
+        <h3>Concrete & Aggregates</h3>
+        <p>Ready-mix concrete, sand, and aggregates delivered on time for smooth construction workflow.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9v11a2 2 0 002 2h2a2 2 0 002-2V9M12 2a3 3 0 013 3v1a3 3 0 01-3 3 3 3 0 01-3-3V5a3 3 0 013-3z"/></svg></div>
+        <h3>Mortars & Admixtures</h3>
+        <p>Pre-mixed mortars, admixtures, and tools for masonry and finishing works.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Tools & Accessories</h3>
+        <p>High-quality tools, paints, coatings, and safety items to complete your projects efficiently.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="srv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>Expert Guidance & Support</h3>
+        <p>We provide consultation, timely delivery, and advice to ensure project success.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CATALOG ═══ -->
+<section class="section" id="catalog">
+  <div class="section-inner">
+    <div class="catalog-card reveal">
+      <div class="catalog-text">
+        <h2>Download Our Product Catalog</h2>
+        <p>Browse our complete catalog of construction materials, specifications, sizes, and pricing. Available for all product categories including steel, wood, concrete, and hardware.</p>
+        <div class="catalog-feats">
+          <div class="catalog-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Full Specs</div>
+          <div class="catalog-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Downloadable</div>
+          <div class="catalog-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ISO Certified</div>
+        </div>
+      </div>
+      <div class="catalog-actions">
+        <a href="#" onclick="openCatalogModal(event)" class="btn-primary-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          View Catalog
+        </a>
+        <a href="#" onclick="openQuoteModal(event)" class="btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3"/></svg>
+          Talk to Sales
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE ═══ -->
+<section id="quote">
+  <div class="quote-inner">
+    <div class="quote-left reveal">
+      <h2>Request a <span>Quote</span></h2>
+      <p>Tell us what you need and our team will get back to you with competitive pricing, availability, and delivery details.</p>
+    </div>
+    <div class="quote-form reveal reveal-delay-2">
+      <form onsubmit="handleForm(event,'quote')">
+        <div class="q-row">
+          <div class="q-group"><label>Full Name</label><input type="text" placeholder="Your name" required></div>
+          <div class="q-group"><label>Phone</label><input type="tel" placeholder="+973 XXXX XXXX"></div>
+        </div>
+        <div class="q-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+        <div class="q-group"><label>Material Required</label>
+          <select>
+            <option value="">Select Material</option>
+            <option value="Steel">Steel</option>
+            <option value="Wood">Wood</option>
+            <option value="Blocks">Blocks</option>
+            <option value="Concrete">Concrete</option>
+            <option value="Mortars">Mortars</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="q-group"><label>Additional Details</label><textarea placeholder="Additional Details" rows="4"></textarea></div>
+        <button type="submit" class="btn-submit-w">Send Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="tag">Get In Touch</div>
+      <h2 class="section-title">Contact <span class="r">Us</span></h2>
+      <p class="section-desc">Get in touch with Palmera General Trading for inquiries, support, or project consultation.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-panel reveal">
+        <div class="cp-logo"><span>RGT</span></div>
+        <h2>Palmera General Trading</h2>
+        <p>Kingdom of Bahrain — your trusted partner for premium construction materials since 2010.</p>
+        <div class="cp-items">
+          <div class="cp-item">
+            <div class="cp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="cp-item-body">
+              <h4>Address</h4>
+              <p>Building No: 1288, Road No: 4130, Block No: 0941<br>Area: RIFFA / AL BUHAIR, Kingdom of Bahrain</p>
+            </div>
+          </div>
+          <div class="cp-item">
+            <div class="cp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="cp-item-body">
+              <h4>Phone</h4>
+              <p><a href="tel:+97333898400">+973 3389 8400</a><br><a href="tel:+97366600124">+973 6660 0124</a></p>
+            </div>
+          </div>
+          <div class="cp-item" style="align-items:flex-start;">
+            <div class="cp-icon" style="margin-top:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="cp-item-body" style="width:100%;">
+              <h4>Email Directory</h4>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                  <span style="font-size:15px;flex-shrink:0;margin-top:1px;">💼</span>
+                  <div>
+                    <p style="margin-bottom:2px;"><a href="/cdn-cgi/l/email-protection#2a43444c456a5a4b46474f584b484204494547" style="color:var(--gold);font-weight:600;font-size:13px;"><span class="__cf_email__" data-cfemail="a2cbccc4cde2d2c3cecfc7d0c3c0ca8cc1cdcf">[email&#160;protected]</span></a></p>
+                    <p style="font-size:12px;opacity:0.6;line-height:1.5;">General inquiries, customer support, and company information.</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                  <span style="font-size:15px;flex-shrink:0;margin-top:1px;">🛠️</span>
+                  <div>
+                    <p style="margin-bottom:2px;"><a href="/cdn-cgi/l/email-protection#a6c7c2cbcfc8e6d6c7cacbc3d4c7c4ce88c5c9cb" style="color:var(--gold);font-weight:600;font-size:13px;"><span class="__cf_email__" data-cfemail="fc9d98919592bc8c9d9091998e9d9e94d29f9391">[email&#160;protected]</span></a></p>
+                    <p style="font-size:12px;opacity:0.6;line-height:1.5;">Administrative communication and internal operations.</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                  <span style="font-size:15px;flex-shrink:0;margin-top:1px;">⚡</span>
+                  <div>
+                    <p style="margin-bottom:2px;"><a href="/cdn-cgi/l/email-protection#a4c1cac1d6c3dde4d4c5c8c9c1d6c5c6cc8ac7cbc9" style="color:var(--gold);font-weight:600;font-size:13px;"><span class="__cf_email__" data-cfemail="fc9992998e9b85bc8c9d9091998e9d9e94d29f9391">[email&#160;protected]</span></a></p>
+                    <p style="font-size:12px;opacity:0.6;line-height:1.5;">Energy-related products, quotations, or project discussions.</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                  <span style="font-size:15px;flex-shrink:0;margin-top:1px;">🛒</span>
+                  <div>
+                    <p style="margin-bottom:2px;"><a href="/cdn-cgi/l/email-protection#36464344555e574553457646575a5b534457545e1855595b" style="color:var(--gold);font-weight:600;font-size:13px;"><span class="__cf_email__" data-cfemail="2d5d585f4e454c5e485e6d5d4c4140485f4c4f45034e4240">[email&#160;protected]</span></a></p>
+                    <p style="font-size:12px;opacity:0.6;line-height:1.5;">Purchase orders, supplier communication, and material requests.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hours-box">
+          <h4>⏱ Working Hours</h4>
+          <p>7 AM – 5 PM<br>Saturday – Thursday<br><span class="closed">Weekend: Friday (Closed)</span></p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <h2>Send Us a Message</h2>
+        <form onsubmit="handleForm(event,'contact')">
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="f-group"><label>Phone</label><input type="tel" placeholder="+973 XXXX XXXX"></div>
+          </div>
+          <div class="f-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+          <div class="f-group"><label>Company / Project</label><input type="text" placeholder="Optional"></div>
+          <div class="f-group"><label>Material Required</label>
+            <select>
+              <option value="">Select a material category</option>
+              <option>Reinforced Steel</option>
+              <option>Woods & Plywood</option>
+              <option>Blocks</option>
+              <option>ReadyMix Concrete</option>
+              <option>Mortars & Admixtures</option>
+              <option>Hardware & Tools</option>
+              <option>Multiple / General Inquiry</option>
+            </select>
+          </div>
+          <div class="f-group"><label>Message</label><textarea placeholder="Describe your project requirements or questions..."></textarea></div>
+          <button type="submit" class="btn-send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div id="map-section">
+  <div class="map-wrapper">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3578.2!2d50.5782!3d26.1404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDA4JzI1LjQiTiA1MMKwMzQnNDEuOCJF!5e0!3m2!1sen!2sbh!4v1" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="fn">
+          <div class="logo-mark"><span>RGT</span></div>
+          <span>Palmera General Trading</span>
+        </div>
+        <p>Premium construction materials supplier in the Kingdom of Bahrain. Serving builders and contractors for over 15 years with quality, reliability, and expertise across the GCC.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#materials">Materials</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Materials</h4>
+        <ul>
+          <li><a href="#steel">Reinforced Steel</a></li>
+          <li><a href="#wood">Woods & Plywood</a></li>
+          <li><a href="#blocks">Blocks</a></li>
+          <li><a href="#readymix">ReadyMix Concrete</a></li>
+          <li><a href="#mortars">Mortars</a></li>
+          <li><a href="#hardware">Hardware & Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+97333898400">+973 3389 8400</a></li>
+          <li><a href="tel:+97366600124">+973 6660 0124</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#deb7b0b8b19eaebfb2b3bbacbfbcb6f0bdb1b3"><span class="__cf_email__" data-cfemail="f29b9c949db282939e9f978093909adc919d9f">[email&#160;protected]</span></a></li>
+          <li><a href="#">RIFFA / AL BUHAIR, Bahrain</a></li>
+          <li><a href="#">Sat–Thu: 7 AM – 5 PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2025 Palmera General Trading. All Rights Reserved.</p>
+      <p>Designed &amp; Developed with HR INFO</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/97333898400" class="wa-btn" target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Chat with us
+</a>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script src="script.js"></script>
+</body>
+</html>
