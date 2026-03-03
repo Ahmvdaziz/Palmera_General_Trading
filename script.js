@@ -150,6 +150,7 @@ document.addEventListener('keydown', e => {
     closeMatOverlayBtn();
     closeCatalogModal();
     closeQuoteModal();
+    closePMod(true);
   }
 });
 
@@ -204,3 +205,72 @@ const sectionObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.3 });
 document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+
+// ── PRODUCT DETAIL MODAL ──
+const _pmodCatMap = {
+  'panel-steel':    'Reinforced Steel',
+  'panel-wood':     'Woods & Plywood',
+  'panel-blocks':   'Blocks',
+  'panel-readymix': 'ReadyMix Concrete',
+  'panel-mortars':  'Mortars & Admixtures',
+  'panel-hardware': 'Hardware & Tools',
+};
+
+// Inject hover overlay + click listener on every product card
+document.querySelectorAll('.product-card').forEach(card => {
+  const thumb = card.querySelector('.product-thumb');
+  if (thumb && !thumb.querySelector('.pc-view-overlay')) {
+    const ov = document.createElement('div');
+    ov.className = 'pc-view-overlay';
+    ov.innerHTML =
+      '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
+      'style="width:12px;height:12px;flex-shrink:0"><path d="M1 12s4-8 11-8 11 8 11 8' +
+      '-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View Details</span>';
+    thumb.appendChild(ov);
+  }
+  card.addEventListener('click', () => openPMod(card));
+});
+
+function openPMod(card) {
+  const imgEl = card.querySelector('.product-thumb img');
+  const title = card.querySelector('.product-body h3');
+  const desc  = card.querySelector('.product-body .desc');
+  const specs = card.querySelectorAll('.product-body .spec');
+
+  document.getElementById('pmodImg').src   = imgEl ? imgEl.src : '';
+  document.getElementById('pmodImg').alt   = imgEl ? (imgEl.alt || '') : '';
+  document.getElementById('pmodTitle').textContent = title ? title.textContent.trim() : '';
+  document.getElementById('pmodDesc').textContent  = desc  ? desc.textContent.trim()  : '';
+
+  const specsList = document.getElementById('pmodSpecs');
+  specsList.innerHTML = '';
+  specs.forEach(s => {
+    const li = document.createElement('li');
+    li.innerHTML = s.innerHTML;
+    specsList.appendChild(li);
+  });
+
+  const panel = card.closest('.cat-panel');
+  document.getElementById('pmodBadge').textContent =
+    panel ? (_pmodCatMap[panel.id] || '') : '';
+
+  const bd = document.getElementById('pmodBd');
+  bd.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Lock: reset → locked → bounce to unlocked
+  const lock = document.getElementById('pmodLock');
+  lock.classList.remove('unlocked');
+  void lock.offsetWidth;
+  setTimeout(() => lock.classList.add('unlocked'), 720);
+}
+
+function closePMod(force) {
+  if (!force) return;
+  document.getElementById('pmodBd').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('pmodBd').addEventListener('click', function (e) {
+  if (e.target === this) closePMod(true);
+});
